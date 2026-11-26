@@ -82,7 +82,7 @@ async def home(
     has_more = len(all_posts) < total
 
     return templates.TemplateResponse(
-        request,
+        request=request,
         name="home.html",
         context={
             "posts": all_posts,
@@ -161,7 +161,7 @@ async def get_user_posts_page(
     has_more = len(all_posts) < total
 
     return templates.TemplateResponse(
-        request,
+        request=request,
         name="user_posts.html",
         context={
             "posts": all_posts,
@@ -173,7 +173,10 @@ async def get_user_posts_page(
     )
 
 
-@app.get("/login", include_in_schema=False)
+@app.get(
+    path="/login",
+    include_in_schema=False
+)
 async def login_page(request: Request):
     return templates.TemplateResponse(
         request=request,
@@ -182,7 +185,10 @@ async def login_page(request: Request):
     )
 
 
-@app.get("/register", include_in_schema=False)
+@app.get(
+    path="/register",
+    include_in_schema=False
+)
 async def register_page(request: Request):
     return templates.TemplateResponse(
         request=request,
@@ -191,13 +197,42 @@ async def register_page(request: Request):
     )
 
 
-@app.get("/account", include_in_schema=False)
+@app.get(
+    path="/account",
+    include_in_schema=False
+)
 async def account_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="account.html",
         context={"title": "Account"},
     )
+
+
+@app.get(
+    path="/forgot-password",
+    include_in_schema=False
+)
+async def forgot_password_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="forgot_password.html",
+        context={"title": "Forgot Password"},
+    )
+
+
+@app.get(
+    path="/reset-password",
+    include_in_schema=False
+)
+async def reset_password_page(request: Request):
+    response = templates.TemplateResponse(
+        request=request,
+        name="reset_password.html",
+        context={"title": "Reset Password"},
+    )
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
 
 
 @app.exception_handler(
