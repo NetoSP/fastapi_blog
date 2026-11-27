@@ -229,3 +229,7 @@ __marimo__/
 *.iml
 .DS_Store
 skills/
+
+# Agend files
+.agents/
+.gemini/
