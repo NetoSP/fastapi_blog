@@ -8,18 +8,31 @@ class Settings(BaseSettings):
         env_file_encoding='utf-8'
     )
 
+    # Postgres config
     database_url: str
 
+    # Token config
     secret_key: SecretStr
     algorithm: str = 'HS256'
     access_token_expire_minutes: int = 30
 
+    # S3 Configuration
+    s3_bucket_name: str
+    s3_region: str = "us-east-1"
+    s3_access_key_id: SecretStr | None = None
+    s3_secret_access_key: SecretStr | None = None
+    s3_endpoint_url: str | None = None
+
+    # Image config
     max_upload_size_bytes: int = 5 * 1024 * 1024
 
+    # Pagination config
     posts_per_page: int = 10
 
+    # Reset token config
     reset_token_expire_minutes: int = 60
 
+    # Mail config
     mail_server: str = "localhost"
     mail_port: int = 587
     mail_username: str = ""
@@ -27,6 +40,7 @@ class Settings(BaseSettings):
     mail_from: str = "noreply@example.com"
     mail_use_tls: bool = True
 
+    # Frontend config
     frontend_url: str = "http://localhost:8000"
 
 

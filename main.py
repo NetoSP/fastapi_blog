@@ -35,12 +35,6 @@ app.mount(
     name="static"
 )
 
-app.mount(
-    path="/media",
-    app=StaticFiles(directory="media"),
-    name="media"
-)
-
 templates = Jinja2Templates(directory="templates")
 
 app.include_router(users.router, prefix="/api/users", tags=["users"])
