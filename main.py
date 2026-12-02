@@ -53,8 +53,7 @@ app.include_router(posts.router, prefix="/api/posts", tags=["posts"])
 )
 async def home(
         request: Request,
-        db: Annotated[AsyncSession,
-        Depends(get_db)]
+        db: Annotated[AsyncSession, Depends(get_db)]
 ):
     count_result = await db.execute(
         select(func.count()).select_from(models.Post)
